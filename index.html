@@ -83,6 +83,79 @@
           </div>
         </div>
       </section>
+      <section class="section appointment-section" id="turnero">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Tu momento Belha</span>
+            <h2>Solicitá tu turno</h2>
+            <p class="lead">Elegí el día, el tratamiento y el horario que preferís. Revisá el mensaje y envialo por WhatsApp.</p>
+          </div>
+          <div class="appointment-layout">
+            <form id="appointment-form" class="appointment-card reveal" novalidate>
+              <div class="appointment-card-head">
+                <span class="icon-bubble">✦</span>
+                <div>
+                  <h3>Armemos tu visita</h3>
+                  <p>Los campos con <strong>*</strong> son obligatorios.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="appointment-date">Fecha *</label>
+                  <input id="appointment-date" name="appointmentDate" type="date" required />
+                </div>
+                <div class="field">
+                  <label for="appointment-time">Horario *</label>
+                  <select id="appointment-time" name="appointmentTime" required>
+                    <option value="">Elegí un horario</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="appointment-category">Tipo de tratamiento *</label>
+                  <select id="appointment-category" name="appointmentCategory" required>
+                    <option value="">Elegí una categoría</option>
+                    <option value="facial">Facial</option>
+                    <option value="corporal">Corporal</option>
+                    <option value="depilacion">Depilación</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="appointment-treatment">Tratamiento *</label>
+                  <select id="appointment-treatment" name="appointmentTreatment" required disabled>
+                    <option value="">Primero elegí una categoría</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="appointment-name">Nombre y apellido *</label>
+                  <input id="appointment-name" name="appointmentName" type="text" autocomplete="name" required placeholder="Tu nombre completo" />
+                </div>
+                <div class="field field--full">
+                  <label for="appointment-phone">Teléfono *</label>
+                  <input id="appointment-phone" name="appointmentPhone" type="tel" autocomplete="tel" required placeholder="Tu número de WhatsApp" />
+                </div>
+                <div class="field field--full">
+                  <label for="appointment-message">Mensaje de aclaración <span>(opcional)</span></label>
+                  <textarea id="appointment-message" name="appointmentMessage" placeholder="¿Querés contarnos algo antes de tu visita?"></textarea>
+                </div>
+                <div class="field field--full appointment-submit">
+                  <button class="btn" type="submit">Solicitar turno <span>↓</span></button>
+                  <p class="form-status" id="appointment-status" aria-live="polite"></p>
+                </div>
+              </div>
+            </form>
+            <div id="appointment-preview" class="appointment-preview reveal" hidden aria-live="polite">
+              <div class="appointment-preview-top">
+                <span class="icon-bubble icon-bubble--pink">♡</span>
+                <span class="pill">Vista previa</span>
+              </div>
+              <h3>Así se enviará tu solicitud</h3>
+              <pre id="appointment-message-preview" class="appointment-message"></pre>
+              <p class="confirmation-note">El turno se confirmará por este medio.</p>
+              <a id="appointment-whatsapp" class="btn" href="#" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Enviar por WhatsApp ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="section section--tinted" id="nosotras">
         <div class="container split">
           <div class="about-visual reveal">

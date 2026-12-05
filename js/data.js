@@ -10,7 +10,10 @@ window.BELHA_DATA = {
     { name: 'Aparatología corporal', icon: '⌁', description: 'Tecnologías para acompañar objetivos de modelado, circulación y bienestar.', ideal: 'Celulitis y adiposidad', sessions: '6–10 sesiones', category: 'corporal' },
     { name: 'Masoterapia', icon: '☾', description: 'Masajes relajantes, descontracturantes y drenaje para sentirte mejor.', ideal: 'Tensión y cansancio', sessions: 'Sesiones individuales', category: 'corporal' },
     { name: 'Tratamientos reductores', icon: '✧', description: 'Protocolos corporales que combinan técnicas manuales y aparatología.', ideal: 'Modelado corporal', sessions: '8–12 sesiones', category: 'corporal' },
-    { name: 'Tratamientos reafirmantes', icon: '♧', description: 'Cuidado de la piel para acompañar la firmeza y la elasticidad.', ideal: 'Flacidez corporal', sessions: '6–10 sesiones', category: 'corporal' }
+    { name: 'Tratamientos reafirmantes', icon: '♧', description: 'Cuidado de la piel para acompañar la firmeza y la elasticidad.', ideal: 'Flacidez corporal', sessions: '6–10 sesiones', category: 'corporal' },
+    { name: 'Depilación definitiva', icon: '✦', description: 'Tecnología láser para reducir progresivamente el crecimiento del vello.', ideal: 'Rostro y cuerpo', sessions: 'Plan personalizado', category: 'depilacion' },
+    { name: 'Depilación facial', icon: '☼', description: 'Piel suave y cuidada con protocolos delicados para zonas sensibles.', ideal: 'Rostro y zonas pequeñas', sessions: 'Según evaluación', category: 'depilacion' },
+    { name: 'Depilación corporal', icon: '◇', description: 'Una experiencia cómoda y prolija para acompañar tu rutina de bienestar.', ideal: 'Piernas, axilas y bikini', sessions: 'Sesiones individuales', category: 'depilacion' }
   ],
   products: [
     { name: 'Espuma Limpiadora Suave', category: 'Limpieza', description: 'Limpieza delicada que respeta la barrera de la piel.', image: 'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=80' },

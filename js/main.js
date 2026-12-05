@@ -37,15 +37,74 @@
   }
   function initFaq() { document.querySelectorAll('.faq-question').forEach(button => button.addEventListener('click', () => { const item = button.closest('.faq-item'); document.querySelectorAll('.faq-item.open').forEach(open => { if (open !== item) open.classList.remove('open'); }); item.classList.toggle('open'); button.setAttribute('aria-expanded', item.classList.contains('open')); })); }
   function initForm() { const form = document.querySelector('#contact-form'); const status = document.querySelector('.form-status'); form?.addEventListener('submit', e => { e.preventDefault(); if (!form.checkValidity()) { form.reportValidity(); return; } const values = new FormData(form); const message = `Hola Belha Estética, soy ${values.get('name')}. Mi teléfono es ${values.get('phone')}. Me interesa: ${values.get('interest')}. ${values.get('message')}`; status.textContent = '¡Gracias! Estamos abriendo WhatsApp para continuar tu consulta.'; window.open(waLink(message), '_blank', 'noopener'); form.reset(); }); }
+  function initAppointment() {
+    const form = document.querySelector('#appointment-form');
+    if (!form) return;
+    const dateInput = document.querySelector('#appointment-date');
+    const timeSelect = document.querySelector('#appointment-time');
+    const categorySelect = document.querySelector('#appointment-category');
+    const treatmentSelect = document.querySelector('#appointment-treatment');
+    const preview = document.querySelector('#appointment-preview');
+    const previewMessage = document.querySelector('#appointment-message-preview');
+    const whatsappButton = document.querySelector('#appointment-whatsapp');
+    const status = document.querySelector('#appointment-status');
+    const categoryLabels = { facial: 'Facial', corporal: 'Corporal', depilacion: 'Depilación' };
+
+    const todayParts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map(part => [part.type, part.value]));
+    dateInput.min = `${todayParts.year}-${todayParts.month}-${todayParts.day}`;
+    timeSelect.innerHTML += Array.from({ length: 12 }, (_, index) => {
+      const hour = String(index + 8).padStart(2, '0');
+      return `<option value="${hour}:00">${hour}:00 hs</option>`;
+    }).join('');
+
+    categorySelect.addEventListener('change', () => {
+      const category = categorySelect.value;
+      const treatments = data.treatments.filter(item => item.category === category);
+      treatmentSelect.disabled = !category;
+      treatmentSelect.innerHTML = category
+        ? `<option value="">Elegí un tratamiento</option>${treatments.map(item => `<option value="${item.name}">${item.name}</option>`).join('')}`
+        : '<option value="">Primero elegí una categoría</option>';
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const values = new FormData(form);
+      const dateValue = String(values.get('appointmentDate'));
+      const dateLabel = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${dateValue}T12:00:00`));
+      const clarification = String(values.get('appointmentMessage') || '').trim();
+      const message = [
+        'Hola Belha Estética, quiero solicitar un turno:',
+        '',
+        `• Fecha: ${dateLabel}`,
+        `• Horario: ${values.get('appointmentTime')} hs`,
+        `• Tipo: ${categoryLabels[values.get('appointmentCategory')]}`,
+        `• Tratamiento: ${values.get('appointmentTreatment')}`,
+        `• Nombre y apellido: ${values.get('appointmentName')}`,
+        `• Teléfono: ${values.get('appointmentPhone')}`,
+        clarification ? `• Aclaración: ${clarification}` : ''
+      ].filter(Boolean).join('\n');
+      previewMessage.textContent = message;
+      preview.hidden = false;
+      preview.classList.remove('appointment-preview--ready');
+      void preview.offsetWidth;
+      preview.classList.add('appointment-preview--ready', 'is-visible');
+      whatsappButton.href = waLink(message);
+      whatsappButton.removeAttribute('aria-disabled');
+      whatsappButton.removeAttribute('tabindex');
+      status.textContent = 'Revisá tu solicitud y enviala por WhatsApp para confirmar disponibilidad.';
+      preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
   function initCounters() { document.querySelectorAll('[data-counter]').forEach(el => { const target = Number(el.dataset.counter); let value = 0; const step = Math.max(1, Math.ceil(target / 35)); const tick = () => { value = Math.min(target, value + step); el.textContent = `+${value}`; if (value < target) requestAnimationFrame(tick); }; tick(); }); }
   function initHome() {
-    const treatmentGrid = document.querySelector('#featured-treatments'); if (treatmentGrid) treatmentGrid.innerHTML = data.treatments.slice(0, 6).map(treatmentCard).join('');
+    const treatmentGrid = document.querySelector('#featured-treatments'); if (treatmentGrid) { const featured = data.treatments.slice(0, 5).concat(data.treatments.filter(item => item.category === 'depilacion').slice(0, 1)); treatmentGrid.innerHTML = featured.map(treatmentCard).join(''); }
     const productTrack = document.querySelector('#featured-products'); if (productTrack) { productTrack.innerHTML = data.products.slice(0, 6).map(productCard).join(''); initCarousel(productTrack); }
     const courseGrid = document.querySelector('#featured-courses'); if (courseGrid) courseGrid.innerHTML = data.courses.map(courseCard).join('');
     const testimonial = document.querySelector('#testimonial-content'); if (testimonial) { let index = 0; const render = () => { const t = data.testimonials[index]; testimonial.innerHTML = `<div class="testimonial-card"><div class="stars" aria-label="${t.stars} de 5 estrellas">★★★★★</div><blockquote>“${t.text}”</blockquote><cite>${t.name}</cite></div>`; }; render(); document.querySelector('[data-testimonial-prev]')?.addEventListener('click', () => { index = (index - 1 + data.testimonials.length) % data.testimonials.length; render(); }); document.querySelector('[data-testimonial-next]')?.addEventListener('click', () => { index = (index + 1) % data.testimonials.length; render(); }); }
     const faq = document.querySelector('#faq-list'); if (faq) faq.innerHTML = data.faqs.map((f, i) => `<div class="faq-item ${i === 0 ? 'open' : ''}"><button class="faq-question" aria-expanded="${i === 0}">${f[0]}</button><div class="faq-answer"><div><p>${f[1]}</p></div></div></div>`).join('');
   }
   function initCarousel(track) { const prev = document.querySelector('[data-carousel-prev]'); const next = document.querySelector('[data-carousel-next]'); const dots = document.querySelector('[data-carousel-dots]'); const amount = () => track.clientWidth; prev?.addEventListener('click', () => track.scrollBy({ left: -amount(), behavior: 'smooth' })); next?.addEventListener('click', () => track.scrollBy({ left: amount(), behavior: 'smooth' })); if (dots) dots.innerHTML = '<button class="carousel-dot active" aria-label="Ir al grupo 1"></button><button class="carousel-dot" aria-label="Ir al grupo 2"></button>'; dots?.querySelectorAll('button').forEach((dot, i) => dot.addEventListener('click', () => { track.scrollTo({ left: i * amount(), behavior: 'smooth' }); dots.querySelectorAll('button').forEach(d => d.classList.remove('active')); dot.classList.add('active'); })); }
-  renderShell(); initNavigation(); initHome(); initFaq(); initForm(); initReveal(); initCounters();
+  renderShell(); initNavigation(); initHome(); initFaq(); initForm(); initAppointment(); initReveal(); initCounters();
   window.Belha = { data, waLink, productCard, phone };
 })();

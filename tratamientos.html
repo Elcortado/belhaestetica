@@ -1,1 +1,111 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Tratamientos faciales y corporales de Belha Estética."><title>Tratamientos | Belha Estética</title><link rel="stylesheet" href="css/styles.css"></head><body><header class="site-header" data-site-header></header><main><section class="page-hero"><div class="container page-hero-content"><span class="eyebrow">Cuidado personalizado</span><h1>Tratamientos para volver a vos</h1><p class="lead">Protocolos faciales y corporales diseñados desde la evaluación, la escucha y el acompañamiento profesional.</p></div></section><section class="page-main"><div class="container"><div class="tabs" role="tablist"><button class="tab-btn active" data-tab="facial" role="tab">Faciales</button><button class="tab-btn" data-tab="corporal" role="tab">Corporales</button></div><div id="facial-panel" class="tab-panel"><div class="details-grid" id="facial-treatments"></div></div><div id="corporal-panel" class="tab-panel" hidden><div class="details-grid" id="corporal-treatments"></div></div><div class="notice">Todos los tratamientos requieren una evaluación previa. Los resultados pueden variar según cada persona.</div></div></section></main><footer class="site-footer" data-site-footer></footer><a class="whatsapp-float" data-whatsapp-float href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">◔</a><script src="js/data.js"></script><script src="js/main.js"></script><script>document.addEventListener('DOMContentLoaded',function(){const d=window.BELHA_DATA;['facial','corporal'].forEach(c=>{document.querySelector('#'+c+'-treatments').innerHTML=d.treatments.filter(t=>t.category===c).map(t=>`<article class="detail-card reveal"><div class="detail-card-head"><h3>${t.name}</h3><span class="icon-bubble">${t.icon}</span></div><p>${t.description}</p><div class="detail-meta"><span class="pill">Ideal para: ${t.ideal}</span><span class="pill">${t.sessions}</span></div><a class="btn btn--small" href="${window.Belha.waLink('Hola, quiero reservar el tratamiento '+t.name+'.')}" target="_blank" rel="noopener">Reservar turno ↗</a></article>`).join('')});document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab-panel').forEach(p=>p.hidden=p.id!==b.dataset.tab+'-panel');}));document.querySelectorAll('.reveal').forEach(x=>x.classList.add('is-visible'));});</script></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Tratamientos faciales, corporales y depilación de Belha Estética." />
+    <title>Tratamientos | Belha Estética</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" data-site-header></header>
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-content">
+          <span class="eyebrow">Cuidado personalizado</span>
+          <h1>Tratamientos para volver a vos</h1>
+          <p class="lead">Protocolos faciales, corporales y de depilación diseñados desde la evaluación, la escucha y el acompañamiento profesional.</p>
+        </div>
+      </section>
+
+      <section class="page-main treatments-page">
+        <div class="container">
+          <div class="tabs treatments-tabs" role="tablist" aria-label="Categorías de tratamientos">
+            <button class="tab-btn" data-tab="facial" role="tab" aria-selected="false" aria-controls="facial-panel">Faciales</button>
+            <button class="tab-btn tab-btn--featured active" data-tab="depilacion" role="tab" aria-selected="true" aria-controls="depilacion-panel"><span>✦</span> Depilación <small>NUEVO</small></button>
+            <button class="tab-btn" data-tab="corporal" role="tab" aria-selected="false" aria-controls="corporal-panel">Corporales</button>
+          </div>
+
+          <div id="facial-panel" class="tab-panel" role="tabpanel" aria-labelledby="facial-tab" hidden>
+            <div class="details-grid" id="facial-treatments"></div>
+          </div>
+
+          <div id="depilacion-panel" class="tab-panel" role="tabpanel" aria-labelledby="depilacion-tab">
+            <div class="depilation-highlight reveal">
+              <div class="depilation-highlight-icon">✦</div>
+              <div>
+                <span class="eyebrow">Nueva categoría Belha</span>
+                <h2>Suavidad que te acompaña</h2>
+                <p>Elegí el protocolo que mejor se adapta a tu piel y disfrutá una experiencia cuidada, cómoda y personalizada.</p>
+              </div>
+              <span class="depilation-badge">Especial</span>
+            </div>
+            <div class="details-grid" id="depilacion-treatments"></div>
+          </div>
+
+          <div id="corporal-panel" class="tab-panel" role="tabpanel" aria-labelledby="corporal-tab" hidden>
+            <div class="details-grid" id="corporal-treatments"></div>
+          </div>
+
+          <div class="notice">Todos los tratamientos requieren una evaluación previa. Los resultados pueden variar según cada persona.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-site-footer></footer>
+    <a class="whatsapp-float" data-whatsapp-float href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">◔</a>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const data = window.BELHA_DATA;
+        const categories = ['facial', 'depilacion', 'corporal'];
+
+        categories.forEach(function (category) {
+          const container = document.querySelector('#' + category + '-treatments');
+          if (!container) return;
+          container.innerHTML = data.treatments
+            .filter(function (treatment) { return treatment.category === category; })
+            .map(function (treatment, index) {
+              return `<article class="detail-card detail-card--${treatment.category} reveal" data-category="${treatment.category}" style="--card-index:${index}">
+                <div class="detail-card-glow" aria-hidden="true"></div>
+                <div class="detail-card-head">
+                  <span class="treatment-kicker">${category === 'depilacion' ? 'Depilación Belha' : 'Protocolo personalizado'}</span>
+                  <span class="icon-bubble">${treatment.icon}</span>
+                </div>
+                <h3>${treatment.name}</h3>
+                <p>${treatment.description}</p>
+                <div class="detail-meta"><span class="pill">Ideal para: ${treatment.ideal}</span><span class="pill">${treatment.sessions}</span></div>
+                <a class="btn btn--small" href="${window.Belha.waLink('Hola, quiero reservar el tratamiento ' + treatment.name + '.') }" target="_blank" rel="noopener">Reservar turno <span>↗</span></a>
+              </article>`;
+            })
+            .join('');
+        });
+
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(function (button) {
+          button.id = button.dataset.tab + '-tab';
+          button.addEventListener('click', function () {
+            buttons.forEach(function (item) {
+              const active = item === button;
+              item.classList.toggle('active', active);
+              item.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            document.querySelectorAll('.tab-panel').forEach(function (panel) {
+              panel.hidden = panel.id !== button.dataset.tab + '-panel';
+            });
+            const panel = document.querySelector('#' + button.dataset.tab + '-panel');
+            panel.querySelectorAll('.detail-card, .depilation-highlight').forEach(function (card) {
+              card.classList.remove('card-replay');
+              void card.offsetWidth;
+              card.classList.add('card-replay');
+            });
+          });
+        });
+
+        document.querySelectorAll('.reveal').forEach(function (element) { element.classList.add('is-visible'); });
+      });
+    </script>
+  </body>
+</html>
