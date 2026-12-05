@@ -80,9 +80,10 @@ p { margin: 0 0 1rem; }
 .btn--light:hover { background: var(--cream); }
 .btn--small { min-height: 40px; padding: 9px 16px; font-size: .75rem; }
 
-.hero { min-height: min(820px, 100vh); padding: 170px 0 100px; position: relative; display: flex; align-items: center; overflow: hidden; background: linear-gradient(112deg, #fff7fb 15%, rgba(255,247,251,.78) 50%, rgba(221,166,208,.46)), url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1800&q=85') center/cover; }
-.hero-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .18; }
-.hero::after { content: ''; position: absolute; width: 420px; height: 420px; right: -150px; bottom: -180px; border: 1px solid rgba(204,82,169,.28); border-radius: 44% 56% 57% 43%; transform: rotate(22deg); }
+.hero { min-height: min(820px, 100vh); padding: 170px 0 100px; position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate; background: linear-gradient(112deg, #fff7fb 15%, rgba(255,247,251,.78) 50%, rgba(221,166,208,.46)), url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1800&q=85') center/cover; }
+.hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.86) contrast(.95); }
+.hero-overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(255,247,251,.97) 0%, rgba(255,247,251,.84) 38%, rgba(255,247,251,.28) 78%, rgba(204,82,169,.18) 100%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; z-index: -1; width: 420px; height: 420px; right: -150px; bottom: -180px; border: 1px solid rgba(204,82,169,.28); border-radius: 44% 56% 57% 43%; transform: rotate(22deg); }
 .hero-content { max-width: 680px; position: relative; z-index: 1; }
 .hero h1 { max-width: 760px; margin-bottom: 23px; }
 .hero h1 em { color: var(--magenta); font-style: normal; }
@@ -285,6 +286,8 @@ p { margin: 0 0 1rem; }
   .nav-menu a { padding: 13px 0; border-bottom: 1px solid rgba(204,82,169,.1); font-size: .85rem; }
   .nav-menu .btn { margin-top: 13px; }
   .hero { min-height: 700px; padding-top: 135px; background-position: 62% center; }
+  .hero-video { object-position: 58% center; }
+  .hero-overlay { background: linear-gradient(180deg, rgba(255,247,251,.95) 0%, rgba(255,247,251,.8) 54%, rgba(255,247,251,.45) 100%); }
   .access-grid, .cards-grid, .benefits-grid, .details-grid, .course-detail-grid, .about-page-grid { grid-template-columns: 1fr; }
   .access-grid { margin-top: 25px; }
   .access-card { min-height: 230px; }
@@ -314,4 +317,5 @@ p { margin: 0 0 1rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .hero-video { display: none; }
 }
