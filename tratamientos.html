@@ -77,7 +77,7 @@
                 <h3>${treatment.name}</h3>
                 <p>${treatment.description}</p>
                 <div class="detail-meta"><span class="pill">Ideal para: ${treatment.ideal}</span><span class="pill">${treatment.sessions}</span></div>
-                <a class="btn btn--small" href="${window.Belha.waLink('Hola, quiero reservar el tratamiento ' + treatment.name + '.') }" target="_blank" rel="noopener">Reservar turno <span>↗</span></a>
+                <a class="btn btn--small" href="${window.Belha.bookingLink(treatment)}">Solicitar turno <span>↗</span></a>
               </article>`;
             })
             .join('');
