@@ -23,7 +23,7 @@ Reglas de respuesta:
 
 const MAX_MESSAGE_LENGTH = 400;
 const MAX_HISTORY_MESSAGES = 8;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 function jsonError(res, status, error) {
   return res.status(status).json({ error });

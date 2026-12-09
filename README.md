@@ -9,7 +9,7 @@ El sitio incluye un widget flotante de atención que llama al endpoint serverles
 1. Creá una API key de Gemini desde Google AI Studio.
 2. En el proyecto de Vercel, abrí **Settings → Environment Variables**.
 3. Agregá `GEMINI_API_KEY` con la clave como valor y habilitala para los entornos que vayas a publicar (Preview y/o Production).
-4. Opcionalmente, agregá `GEMINI_MODEL` si querés usar otro modelo disponible; por defecto se usa `gemini-2.5-flash-lite`.
+4. Opcionalmente, agregá `GEMINI_MODEL` si querés usar otro modelo disponible; por defecto se usa `gemini-3.5-flash-lite`.
 5. Guardá la variable y hacé un nuevo deploy. Las variables no se incorporan al repositorio.
 
 ### Prueba local
