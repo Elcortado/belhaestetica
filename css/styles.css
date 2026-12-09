@@ -435,11 +435,13 @@ p { margin: 0 0 1rem; }
 
 /* Asistente flotante: separado del acceso directo a WhatsApp existente. */
 .belha-chat-widget { position: fixed; right: 22px; bottom: 88px; z-index: 30; font-family: 'Raleway', sans-serif; }
-.belha-chat-launcher { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: linear-gradient(135deg, var(--magenta), var(--magenta-deep)); color: white; cursor: pointer; font-size: 1.35rem; box-shadow: 0 10px 24px rgba(91,42,77,.25); transition: transform .2s, box-shadow .2s; }
+.belha-chat-launcher { display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: linear-gradient(135deg, var(--magenta), var(--magenta-deep)); color: white; cursor: pointer; font-size: 1.55rem; box-shadow: 0 10px 24px rgba(91,42,77,.25); transition: transform .2s, box-shadow .2s; }
+.belha-chat-launcher > span { display: grid; place-items: center; width: 31px; height: 31px; line-height: 1; }
 .belha-chat-launcher:hover, .belha-chat-launcher:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(91,42,77,.3); }
 .belha-chat-launcher:focus-visible, .belha-chat-close:focus-visible, .belha-chat-send:focus-visible, .belha-chat-input-row textarea:focus-visible { outline: 3px solid rgba(255,105,192,.42); outline-offset: 3px; }
-.belha-chat-launcher::after { content: 'Asistente'; position: absolute; right: 62px; padding: 6px 9px; border-radius: 8px; background: var(--charcoal); color: white; font-size: .68rem; font-weight: 700; opacity: 0; pointer-events: none; transform: translateX(5px); transition: opacity .2s, transform .2s; }
-.belha-chat-launcher:hover::after, .belha-chat-launcher:focus-visible::after { opacity: 1; transform: translateX(0); }
+.belha-chat-launcher::after { content: 'Asistente'; position: absolute; right: 62px; padding: 6px 9px; border-radius: 8px; background: var(--charcoal); color: white; font-size: .68rem; font-weight: 700; opacity: 0; pointer-events: none; transform: translateX(5px); animation: belhaChatLabel 4.8s ease-in-out infinite; }
+.belha-chat-launcher:hover::after, .belha-chat-launcher:focus-visible::after { animation: none; opacity: 1; transform: translateX(0); }
+@keyframes belhaChatLabel { 0%, 18% { opacity: 0; transform: translateX(5px); } 32%, 68% { opacity: 1; transform: translateX(0); } 82%, 100% { opacity: 0; transform: translateX(5px); } }
 .belha-chat-panel { position: absolute; right: 0; bottom: 66px; display: grid; grid-template-rows: auto minmax(140px, 1fr) auto; width: min(380px, calc(100vw - 32px)); max-height: min(620px, calc(100vh - 185px)); overflow: hidden; border: 1px solid rgba(204,82,169,.22); border-radius: 20px; background: var(--cream); box-shadow: 0 20px 55px rgba(63,58,64,.2); }
 .belha-chat-panel[hidden] { display: none; }
 .belha-chat-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 18px; background: linear-gradient(135deg, var(--magenta), var(--magenta-deep)); color: white; }
@@ -466,12 +468,12 @@ p { margin: 0 0 1rem; }
 .belha-chat-status { min-height: 16px; margin: 5px 2px 0; color: var(--muted); font-size: .65rem; }
 
 @media (max-width: 480px) {
-  .belha-chat-widget { right: 16px; bottom: 84px; }
+  .belha-chat-widget { right: 22px; bottom: 84px; }
   .belha-chat-panel { bottom: 64px; width: calc(100vw - 32px); max-height: calc(100vh - 170px); }
-  .belha-chat-launcher { width: 50px; height: 50px; }
-  .belha-chat-launcher::after { display: none; }
+  .belha-chat-launcher::after { right: 62px; font-size: .65rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .belha-chat-launcher, .belha-chat-send { transition: none; }
+  .belha-chat-launcher::after { animation: none; opacity: 1; transform: none; }
 }
